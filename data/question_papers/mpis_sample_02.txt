@@ -1,0 +1,10 @@
+Q.1 Explain working of the following 8086 pins: [8]
+(1) TEST
+(2) BHE
+(3) RQ/GT
+(4) LOCK
+
+Q.2 Explain minimum mode configuration of 8086 with neat diagram. [3]
+
+Q.3 Explain paging and linear-to-physical address translation using CR0/CR3. [4]
+

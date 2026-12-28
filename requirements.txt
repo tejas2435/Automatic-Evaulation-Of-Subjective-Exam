@@ -1,0 +1,14 @@
+torch
+torchvision
+opencv-python
+numpy
+pillow
+transformers
+bitsandbytes
+qwen-vl-utils
+easyocr
+accelerate
+peft
+jiwer
+rapidfuzz
+sentencepiece

@@ -1,0 +1,13 @@
+Q.1
+(1) The TEST pin synchronizes the 8086 microprocessor with external hardware.
+(2) The BHE (Bus High Enable) signal enables the odd memory bank in 8086 memory banks.
+(3) In maximum mode, RQ/GT (Request/Grant) signals replace HOLD and HLDA used for DMA controller interfacing.
+(4) The LOCK pin prevents other processors or bus masters from gaining access to the system bus.
+
+Q.2
+In minimum mode, MN/MX is connected to Vcc and the 8086 generates all control signals directly with a neat bus timing/system diagram.
+
+Q.3
+CR0 enables paging so the processor translates linear addresses into physical addresses using page directory and page tables.
+The processor converts DIRECTORY, TABLE, and OFFSET fields of a linear address into a physical address via two-level lookup.
+

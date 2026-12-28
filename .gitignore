@@ -1,0 +1,29 @@
+# Model weights & checkpoints (auto-downloaded into models/ on first run)
+models/
+checkpoints/
+
+# Generated outputs & debug artifacts
+outputs/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Large binary weight files
+*.pth
+*.pt
+*.safetensors
+*.bin
+*.onnx
+*.ckpt
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
