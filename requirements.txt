@@ -12,3 +12,4 @@ peft
 jiwer
 rapidfuzz
 sentencepiece
+gradio

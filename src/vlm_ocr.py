@@ -129,7 +129,7 @@ class ContextAwareVLMOCR:
         model_cache_dir: Optional[str | Path] = None,
         use_4bit: bool = True,
         min_pixels: int = 128 * 28 * 28,
-        max_pixels: int = 640 * 28 * 28,
+        max_pixels: Optional[int] = None,
     ) -> None:
         from transformers import AutoProcessor, BitsAndBytesConfig
 
@@ -141,6 +141,14 @@ class ContextAwareVLMOCR:
         self.model_name = model_name
         self.has_cuda = torch.cuda.is_available()
         self.device = "cuda" if self.has_cuda else "cpu"
+
+        free_mib = 0
+        if self.has_cuda:
+            free_bytes, _ = torch.cuda.mem_get_info(0)
+            free_mib = int((free_bytes / (1024 * 1024)) * 0.92)
+        if max_pixels is None:
+            max_pixels = (1024 * 28 * 28) if free_mib >= 7000 else (640 * 28 * 28)
+
         self.min_pixels = min_pixels
         self.max_pixels = max_pixels
 
@@ -165,7 +173,8 @@ class ContextAwareVLMOCR:
                 bnb_4bit_use_double_quant=True,
             )
             model_kwargs["device_map"] = "auto"
-            model_kwargs["max_memory"] = {0: "3350MiB", "cpu": "12GiB"}
+            gpu_cap = max(3200, free_mib)
+            model_kwargs["max_memory"] = {0: f"{gpu_cap}MiB", "cpu": "12GiB"}
         elif self.has_cuda:
             model_kwargs["device_map"] = "auto"
 

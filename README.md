@@ -25,10 +25,22 @@ High-accuracy ML pipeline converting photographed or scanned handwritten answer 
 ## Setup & Usage
 Model weights are excluded from Git via `.gitignore` and auto-download into `models/` on first run.
 
+### Option A: 1-Click Cloud Web UI on Google Colab (No Local GPU Required)
+Anyone without a GPU can run the entire system in a browser via free **Google Colab T4 (16 GB VRAM)**:
+1. Open [colab_demo.ipynb](colab_demo.ipynb) in Google Colab (or run the clone/install cell inside a **T4 GPU** runtime).
+2. Run all cells — it installs dependencies and prints a public `https://*.gradio.live` URL that any evaluator/company user can open directly in their browser using `Qwen/Qwen2.5-VL-7B-Instruct`.
+
+### Option B: Local Python Setup & Web UI / CLI
 ```powershell
 cd handwriting_to_nlp
+# Install CUDA PyTorch first if using an NVIDIA GPU:
+# py -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
 py -m pip install -r requirements.txt
 
+# Launch local Gradio Web UI (http://localhost:7860)
+py app.py
+
+# Or run via CLI:
 # 1. Transcribe a handwritten sheet to clean NLP text + JSON
 py -m src.pipeline data/raw_images/sample_01.jpg --output-dir outputs
 
@@ -39,3 +51,5 @@ py -m src.evaluate_cli --question-paper data/question_papers/mpis_sample_02.txt 
 py tests/test_pipeline.py -v
 py tests/test_evaluator.py -v
 ```
+*Note: Running the VLM on CPU without a CUDA GPU is extremely slow (~10–20+ min/page); use an NVIDIA GPU (`>=4 GB` VRAM for `2B`, `>=12 GB` VRAM for `7B`) or Google Colab's free T4 GPU.*
+

@@ -116,6 +116,13 @@ class TestHandwritingToNLP(unittest.TestCase):
         self.assertEqual(len(splits), 1)
         self.assertTrue(192 <= splits[0] <= 212)
 
+    def test_gradio_ui_builds(self) -> None:
+        import gradio as gr
+        from app import build_ui
+
+        demo = build_ui(default_vlm="Qwen/Qwen2-VL-2B-Instruct")
+        self.assertIsInstance(demo, gr.Blocks)
+
 
 if __name__ == "__main__":
     unittest.main()
