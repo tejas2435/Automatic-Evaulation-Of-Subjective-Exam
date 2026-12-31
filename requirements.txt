@@ -12,4 +12,8 @@ peft
 jiwer
 rapidfuzz
 sentencepiece
+protobuf
+pdfplumber
+pypdf
+pypdfium2
 gradio
